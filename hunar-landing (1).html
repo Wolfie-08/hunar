@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hunar — Handmade Uzbekistan, delivered.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3E9D6;
+    --paper-2:#ECDFC6;
+    --paper-3:#E4D4B6;
+    --ink:#11302E;
+    --ink-soft:#3A554F;
+    --teal:#1C8079;
+    --teal-deep:#0F5A55;
+    --pom:#C2412D;
+    --pom-deep:#9C3120;
+    --gold:#D79A2B;
+    --indigo:#1E3A5F;
+    --line:rgba(17,48,46,.16);
+    --serif:"Fraunces",Georgia,serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --sans:"Hanken Grotesk",system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+  }
+  /* paper grain */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;
+    opacity:.05;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .mono{font-family:var(--mono)}
+  .eyebrow{
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--teal-deep);font-weight:500;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(243,233,214,.82);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;justify-content:space-between;
+    height:72px;max-width:1180px;margin:0 auto;padding:0 32px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);
+    font-weight:600;font-size:1.35rem;letter-spacing:-.01em}
+  .logo svg{width:26px;height:26px}
+  .nav-links{display:flex;gap:34px;align-items:center}
+  .nav-links a{font-family:var(--mono);font-size:.82rem;color:var(--ink-soft);
+    text-decoration:none;letter-spacing:.04em;transition:color .2s}
+  .nav-links a:hover{color:var(--pom)}
+  .btn{
+    font-family:var(--mono);font-size:.82rem;letter-spacing:.04em;
+    border:none;cursor:pointer;text-decoration:none;display:inline-flex;
+    align-items:center;gap:8px;border-radius:999px;transition:transform .18s ease,box-shadow .18s ease,background .2s}
+  .btn-pom{background:var(--pom);color:#FBEFE0;padding:11px 22px;
+    box-shadow:0 6px 0 var(--pom-deep)}
+  .btn-pom:hover{transform:translateY(-2px);box-shadow:0 9px 0 var(--pom-deep)}
+  .btn-pom:active{transform:translateY(2px);box-shadow:0 3px 0 var(--pom-deep)}
+  .btn-ghost{background:transparent;color:var(--ink);padding:11px 22px;
+    border:1.5px solid var(--ink);box-shadow:0 6px 0 rgba(17,48,46,.12)}
+  .btn-ghost:hover{transform:translateY(-2px);background:var(--paper-2)}
+  .btn-lg{padding:15px 30px;font-size:.9rem}
+
+  /* ---------- HERO ---------- */
+  header{position:relative;overflow:hidden;padding-top:54px;
+    background:
+      radial-gradient(120% 90% at 50% -10%, rgba(28,128,121,.10), transparent 60%),
+      var(--paper);}
+  .medallion{
+    position:absolute;top:60px;left:50%;transform:translateX(-50%);
+    width:560px;height:560px;opacity:.16;z-index:0;pointer-events:none;
+    animation:spin 90s linear infinite}
+  @keyframes spin{to{transform:translateX(-50%) rotate(360deg)}}
+  .hero{position:relative;z-index:2;text-align:center;
+    max-width:880px;margin:0 auto;padding:0 32px 0}
+  .hero .eyebrow{display:inline-block;margin-bottom:22px;
+    border:1px solid var(--line);border-radius:999px;padding:7px 16px;
+    background:rgba(243,233,214,.6)}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.7rem,6.4vw,4.9rem);
+    line-height:1.02;letter-spacing:-.025em;color:var(--ink)}
+  h1 em{font-style:italic;color:var(--pom);font-weight:500}
+  .hero p.lead{font-family:var(--mono);font-size:clamp(.86rem,1.4vw,.98rem);
+    line-height:1.75;color:var(--ink-soft);max-width:560px;margin:24px auto 0;
+    letter-spacing:.01em}
+  .hero-cta{display:flex;gap:16px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+  .trust{margin-top:26px;font-family:var(--mono);font-size:.72rem;
+    letter-spacing:.06em;color:var(--ink-soft);opacity:.85}
+  .trust b{color:var(--teal-deep)}
+
+  /* ---------- IKAT BAND ---------- */
+  .ikat-band{position:relative;z-index:2;margin-top:46px;
+    height:120px;width:100%;
+    background-repeat:repeat-x;background-size:auto 120px;
+    border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);
+    box-shadow:inset 0 0 0 0 var(--ink)}
+
+  /* ---------- REVEAL ---------- */
+  .rv{opacity:0;transform:translateY(24px);
+    transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+
+  /* ---------- FEATURES ---------- */
+  .features{padding:96px 0 30px}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 56px}
+  .sec-head h2{font-family:var(--serif);font-size:clamp(2rem,4vw,2.9rem);
+    font-weight:600;letter-spacing:-.02em;line-height:1.08;margin-top:14px}
+  .sec-head p{color:var(--ink-soft);margin-top:14px;font-size:1.02rem}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:var(--paper-2);border:1.5px solid var(--ink);
+    border-radius:18px;padding:34px 28px;position:relative;
+    box-shadow:6px 6px 0 rgba(17,48,46,.1);transition:transform .25s,box-shadow .25s}
+  .card:hover{transform:translate(-2px,-2px);box-shadow:10px 10px 0 rgba(17,48,46,.16)}
+  .card .ic{width:54px;height:54px;display:grid;place-items:center;
+    border-radius:14px;margin-bottom:20px;border:1.5px solid var(--ink)}
+  .card h3{font-family:var(--serif);font-size:1.4rem;font-weight:600;margin-bottom:10px}
+  .card p{color:var(--ink-soft);font-size:.96rem}
+  .card .tag{position:absolute;top:22px;right:22px;font-family:var(--mono);
+    font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
+    padding:4px 9px;border-radius:6px;background:var(--ink);color:var(--paper)}
+
+  /* ---------- RAILS ---------- */
+  .rails{padding:64px 0}
+  .rails-in{background:var(--ink);border-radius:24px;padding:48px 44px;
+    color:var(--paper);position:relative;overflow:hidden}
+  .rails-in .eyebrow{color:var(--gold)}
+  .rails h2{font-family:var(--serif);font-size:clamp(1.7rem,3.4vw,2.5rem);
+    font-weight:600;margin:12px 0 8px;color:var(--paper)}
+  .rails .sub{color:rgba(243,233,214,.7);max-width:540px;font-size:.98rem}
+  .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .chip{font-family:var(--mono);font-size:.82rem;letter-spacing:.03em;
+    padding:10px 18px;border-radius:999px;border:1px solid rgba(243,233,214,.32);
+    color:var(--paper);transition:background .2s,border-color .2s}
+  .chip:hover{background:rgba(243,233,214,.1);border-color:var(--gold)}
+  .chip.intl{border-color:var(--gold);color:var(--gold)}
+  .rails-deco{position:absolute;right:-40px;top:-40px;width:240px;height:240px;
+    opacity:.12}
+
+  /* ---------- CRAFTS STRIP ---------- */
+  .crafts{padding:40px 0 80px}
+  .craft-row{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:36px}
+  .craft{text-align:center;padding:22px 10px;border-radius:14px;
+    border:1.5px solid var(--line);background:var(--paper-2);
+    transition:transform .2s,border-color .2s,background .2s}
+  .craft:hover{transform:translateY(-4px);border-color:var(--pom);background:var(--paper-3)}
+  .craft svg{width:38px;height:38px;margin-bottom:10px}
+  .craft span{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;
+    display:block;color:var(--ink)}
+
+  /* ---------- ARTISAN CTA ---------- */
+  .seller{padding:30px 0 96px}
+  .seller-in{display:grid;grid-template-columns:1.1fr .9fr;gap:0;
+    border:2px solid var(--ink);border-radius:24px;overflow:hidden;
+    box-shadow:10px 10px 0 rgba(17,48,46,.12)}
+  .seller-l{padding:54px 48px;background:var(--paper-2)}
+  .seller-l h2{font-family:var(--serif);font-size:clamp(1.9rem,3.6vw,2.7rem);
+    font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:14px 0 16px}
+  .seller-l p{color:var(--ink-soft);font-size:1rem;max-width:420px;margin-bottom:26px}
+  .seller-r{background:var(--teal-deep);position:relative;min-height:340px;overflow:hidden}
+  .seller-r .pat{position:absolute;inset:0}
+  .steps{list-style:none;margin:24px 0 30px}
+  .steps li{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px;
+    font-size:.95rem;color:var(--ink-soft)}
+  .steps .n{flex:none;width:26px;height:26px;border-radius:50%;
+    background:var(--pom);color:#FBEFE0;font-family:var(--mono);font-size:.78rem;
+    display:grid;place-items:center;margin-top:2px}
+
+  /* ---------- STATS ---------- */
+  .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:var(--paper-2)}
+  .stats-in{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:40px 24px;text-align:center;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:none}
+  .stat .num{font-family:var(--serif);font-size:2.5rem;font-weight:600;color:var(--pom);line-height:1}
+  .stat .lbl{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--ink-soft);margin-top:10px}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:70px 0 40px}
+  .foot-top{display:flex;justify-content:space-between;align-items:flex-end;
+    flex-wrap:wrap;gap:30px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+  .foot-top h3{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.6rem);
+    font-weight:600;letter-spacing:-.02em;max-width:480px;line-height:1.1}
+  .foot-cols{display:flex;gap:60px;margin-top:38px;flex-wrap:wrap}
+  .foot-col h4{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--teal-deep);margin-bottom:14px}
+  .foot-col a{display:block;color:var(--ink-soft);text-decoration:none;
+    font-size:.92rem;margin-bottom:8px;transition:color .2s}
+  .foot-col a:hover{color:var(--pom)}
+  .foot-bottom{margin-top:44px;font-family:var(--mono);font-size:.72rem;
+    letter-spacing:.04em;color:var(--ink-soft);display:flex;
+    justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  /* ---------- CERAMIC GALLERY ---------- */
+  .gallery{padding:30px 0 24px}
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:44px}
+  .prod{border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;
+    background:var(--paper-2);box-shadow:6px 6px 0 rgba(17,48,46,.1);
+    transition:transform .25s,box-shadow .25s}
+  .prod:hover{transform:translate(-2px,-2px);box-shadow:10px 10px 0 rgba(17,48,46,.16)}
+  /* swap .prod-img background / drop an <img> here for real photos */
+  .prod-img{aspect-ratio:1/1;display:grid;place-items:center;position:relative;
+    background:radial-gradient(120% 120% at 30% 20%, #20413E, #11302E);overflow:hidden}
+  .prod-img svg{width:82%;height:82%;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+  .prod-img .slot{position:absolute;bottom:8px;left:8px;font-family:var(--mono);
+    font-size:.56rem;letter-spacing:.08em;color:rgba(243,233,214,.45);
+    text-transform:uppercase}
+  .prod-img::after{content:"Quick view";position:absolute;inset:0;display:grid;
+    place-items:center;font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;
+    text-transform:uppercase;color:#FBEFE0;background:rgba(11,30,28,.46);
+    opacity:0;transition:opacity .25s}
+  .prod:hover .prod-img::after{opacity:1}
+  .prod-body{padding:16px 18px}
+  .prod-body .nm{font-family:var(--serif);font-size:1.12rem;font-weight:600;line-height:1.15}
+  .prod-body .rg{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--teal-deep);margin-top:4px}
+  .prod-foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+  .prod-foot .pr{font-family:var(--mono);font-size:.92rem;font-weight:600;color:var(--ink)}
+  .prod-foot .add{font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;
+    border:1.5px solid var(--ink);border-radius:999px;padding:6px 13px;cursor:pointer;
+    background:transparent;transition:background .2s,color .2s}
+  .prod-foot .add:hover{background:var(--pom);color:#FBEFE0;border-color:var(--pom)}
+
+  /* ---------- LIGHTBOX / QUICK VIEW ---------- */
+  .qv-overlay{position:fixed;inset:0;z-index:1000;display:none;
+    align-items:center;justify-content:center;padding:24px;
+    background:rgba(11,30,28,.55);backdrop-filter:blur(7px)}
+  .qv-overlay.open{display:flex;animation:qvfade .25s ease}
+  @keyframes qvfade{from{opacity:0}to{opacity:1}}
+  .qv{background:var(--paper);border:2px solid var(--ink);border-radius:22px;
+    max-width:840px;width:100%;display:grid;grid-template-columns:1fr 1fr;
+    overflow:hidden;box-shadow:16px 16px 0 rgba(17,48,46,.22);
+    animation:qvpop .32s cubic-bezier(.2,.8,.2,1)}
+  @keyframes qvpop{from{transform:translateY(22px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+  .qv-img{background:radial-gradient(120% 120% at 30% 20%,#20413E,#11302E);
+    display:grid;place-items:center;padding:34px;min-height:360px}
+  .qv-img svg{width:100%;max-width:300px;height:auto;
+    filter:drop-shadow(0 12px 24px rgba(0,0,0,.42))}
+  .qv-body{padding:40px 36px;position:relative;display:flex;flex-direction:column}
+  .qv-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;
+    border:1.5px solid var(--ink);background:transparent;cursor:pointer;
+    font-family:var(--mono);font-size:.9rem;display:grid;place-items:center;
+    transition:background .2s,color .2s,transform .2s}
+  .qv-close:hover{background:var(--pom);color:#FBEFE0;border-color:var(--pom);transform:rotate(90deg)}
+  .qv-rg{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--teal-deep)}
+  .qv-nm{font-family:var(--serif);font-size:1.9rem;font-weight:600;line-height:1.1;margin:10px 0 14px}
+  .qv-desc{color:var(--ink-soft);font-size:.96rem;line-height:1.7}
+  .qv-meta{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+  .qv-meta span{font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;
+    color:var(--teal-deep);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+  .qv-foot{margin-top:auto;padding-top:26px;display:flex;align-items:center;
+    justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .qv-pr{font-family:var(--serif);font-size:1.7rem;font-weight:600;color:var(--pom)}
+
+  @media(max-width:880px){
+    .qv{grid-template-columns:1fr;max-width:420px;max-height:88vh;overflow-y:auto}
+    .qv-img{min-height:240px;padding:24px}
+    .qv-body{padding:28px 24px}
+  }
+
+  /* ---------- KHIVA HERITAGE BAND ---------- */
+  .khiva{position:relative;margin-top:30px;overflow:hidden;background:var(--ink);
+    border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+  .khiva-sky{display:block;width:100%;height:auto}
+  .khiva-copy{position:absolute;top:0;left:0;right:0;padding:48px 0 0;z-index:3}
+  .khiva-copy .eyebrow{color:var(--gold)}
+  .khiva-copy h2{font-family:var(--serif);font-size:clamp(1.8rem,3.6vw,2.7rem);
+    font-weight:600;color:var(--paper);letter-spacing:-.02em;margin-top:12px;max-width:560px;line-height:1.08}
+  .khiva-copy p{color:rgba(243,233,214,.82);max-width:480px;margin-top:14px;font-size:.98rem}
+  .khiva-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .khiva-tags span{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;
+    color:var(--paper);border:1px solid rgba(243,233,214,.34);border-radius:999px;padding:7px 15px}
+
+  @media(max-width:880px){
+    .gal-grid{grid-template-columns:repeat(2,1fr)}
+    .khiva-copy{position:static;padding:40px 0 0}
+    .khiva-copy h2,.khiva-copy p{color:var(--paper)}
+    .nav-links{display:none}
+    .grid3{grid-template-columns:1fr}
+    .craft-row{grid-template-columns:repeat(3,1fr)}
+    .seller-in{grid-template-columns:1fr}
+    .seller-r{min-height:200px}
+    .stats-in{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:none}
+    .stat{border-bottom:1px solid var(--line)}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav>
+  <div class="nav-in">
+    <div class="logo">
+      <svg viewBox="0 0 32 32" fill="none">
+        <rect x="3" y="3" width="26" height="26" rx="6" stroke="#11302E" stroke-width="2"/>
+        <path d="M16 7l3.2 5.8L25 16l-5.8 3.2L16 25l-3.2-5.8L7 16l5.8-3.2L16 7z" fill="#C2412D"/>
+        <circle cx="16" cy="16" r="2.4" fill="#D79A2B"/>
+      </svg>
+      Hunar
+    </div>
+    <div class="nav-links">
+      <a href="#shop">Shop crafts</a>
+      <a href="#how">How it works</a>
+      <a href="#rails">Payments</a>
+      <a href="#sell">Sell</a>
+    </div>
+    <a href="#sell" class="btn btn-pom">Open your shop →</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header>
+  <!-- suzani medallion -->
+  <svg class="medallion" viewBox="0 0 200 200" aria-hidden="true">
+    <g fill="none" stroke="#0F5A55" stroke-width="1.3">
+      <circle cx="100" cy="100" r="92"/>
+      <circle cx="100" cy="100" r="70"/>
+      <circle cx="100" cy="100" r="30"/>
+    </g>
+    <g fill="#C2412D">
+      <circle cx="100" cy="100" r="11"/>
+    </g>
+    <g id="petals" fill="#D79A2B" stroke="#0F5A55" stroke-width="1">
+      <path d="M100 30 q11 22 0 44 q-11 -22 0 -44Z"/>
+    </g>
+    <use href="#petals" transform="rotate(30 100 100)"/>
+    <use href="#petals" transform="rotate(60 100 100)"/>
+    <use href="#petals" transform="rotate(90 100 100)"/>
+    <use href="#petals" transform="rotate(120 100 100)"/>
+    <use href="#petals" transform="rotate(150 100 100)"/>
+    <use href="#petals" transform="rotate(180 100 100)"/>
+    <use href="#petals" transform="rotate(210 100 100)"/>
+    <use href="#petals" transform="rotate(240 100 100)"/>
+    <use href="#petals" transform="rotate(270 100 100)"/>
+    <use href="#petals" transform="rotate(300 100 100)"/>
+    <use href="#petals" transform="rotate(330 100 100)"/>
+  </svg>
+
+  <div class="hero">
+    <span class="eyebrow rv">Marketplace · Payments · Logistics — for Uzbek makers</span>
+    <h1 class="rv" style="transition-delay:.08s">The bazaar that <em>follows you</em> home.</h1>
+    <p class="lead rv" style="transition-delay:.16s">You saw the silk in Margilan, the ceramics in Rishtan, the suzani in Bukhara — and left wanting more. Hunar lets Uzbekistan's masters sell straight to you: real cards, real delivery, anywhere in the world.</p>
+    <div class="hero-cta rv" style="transition-delay:.24s">
+      <a href="#shop" class="btn btn-pom btn-lg">Shop the crafts →</a>
+      <a href="#sell" class="btn btn-ghost btn-lg">Open your shop</a>
+    </div>
+    <div class="trust rv" style="transition-delay:.32s"><b>Click · Payme · Uzcard · Humo</b> &nbsp;+&nbsp; <b>Visa · Mastercard</b> &nbsp;·&nbsp; shipped via BTS &amp; partners</div>
+  </div>
+
+  <div class="ikat-band" id="ikat"></div>
+</header>
+
+<!-- ============ FEATURES / HOW ============ -->
+<section class="features" id="how">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">How Hunar works</span>
+      <h2>The hard parts, handled.</h2>
+      <p>Anyone can build a storefront. The reason crafts stay stuck in the bazaar is payments and shipping. That's exactly what we built.</p>
+    </div>
+    <div class="grid3">
+      <div class="card rv">
+        <span class="tag">For makers</span>
+        <div class="ic" style="background:var(--gold)">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#11302E" stroke-width="2"><path d="M3 9h18M3 9l2-5h14l2 5M3 9v9a2 2 0 002 2h14a2 2 0 002-2V9M9 13h6"/></svg>
+        </div>
+        <h3>A shop in minutes</h3>
+        <p>Snap your products, set your price in so'm, and you're live. No code, no foreign account, no Etsy fees in dollars you can't easily receive.</p>
+      </div>
+      <div class="card rv" style="transition-delay:.1s">
+        <span class="tag">The moat</span>
+        <div class="ic" style="background:var(--teal)">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#11302E" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
+        </div>
+        <h3>Pay any way</h3>
+        <p>Tourists pay with the Visa in their pocket. Locals pay with Click or Payme. The money lands in the maker's Uzbek account, in so'm — we handle the rails in between.</p>
+      </div>
+      <div class="card rv" style="transition-delay:.2s">
+        <span class="tag">For buyers</span>
+        <div class="ic" style="background:var(--pom)">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FBEFE0" stroke-width="2"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7zM7 19a2 2 0 11-4 0 2 2 0 014 0zM19 19a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        </div>
+        <h3>Delivered worldwide</h3>
+        <p>Packing, customs paperwork, tracking — done through BTS and partner couriers. From a workshop in the Fergana Valley to your door in Berlin or Brooklyn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RAILS ============ -->
+<section class="rails" id="rails">
+  <div class="wrap">
+    <div class="rails-in rv">
+      <svg class="rails-deco" viewBox="0 0 120 120" fill="none" stroke="#D79A2B" stroke-width="1.5">
+        <circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="34"/><circle cx="60" cy="60" r="18"/>
+      </svg>
+      <span class="eyebrow">Why Shopify can't do this here</span>
+      <h2>Built on local rails first.</h2>
+      <p class="sub">Global platforms treat Uzbekistan as an afterthought — no Uzcard, no Humo, no clean way to receive money at home. We started from the rails the country actually runs on, then added the cards tourists carry.</p>
+      <div class="chips">
+        <span class="chip">Click</span>
+        <span class="chip">Payme</span>
+        <span class="chip">Uzcard</span>
+        <span class="chip">Humo</span>
+        <span class="chip intl">Visa</span>
+        <span class="chip intl">Mastercard</span>
+        <span class="chip intl">Apple&nbsp;Pay</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CRAFTS STRIP ============ -->
+<section class="crafts" id="shop">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">What you'll find</span>
+      <h2>Centuries of craft, one cart.</h2>
+    </div>
+    <div class="craft-row">
+      <div class="craft rv">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#1C8079" stroke-width="2"><path d="M14 6h12l-2 6c4 2 6 6 6 11s-6 10-10 10-10-5-10-10 2-9 6-11l-2-6z"/></svg>
+        <span>Ceramics</span>
+      </div>
+      <div class="craft rv" style="transition-delay:.05s">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#C2412D" stroke-width="2"><path d="M20 4l5 9 9 5-9 5-5 9-5-9-9-5 9-5 5-9z"/></svg>
+        <span>Ikat silk</span>
+      </div>
+      <div class="craft rv" style="transition-delay:.1s">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#D79A2B" stroke-width="2"><circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="6"/><path d="M20 6v8M20 26v8M6 20h8M26 20h8"/></svg>
+        <span>Suzani</span>
+      </div>
+      <div class="craft rv" style="transition-delay:.15s">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#1E3A5F" stroke-width="2"><path d="M8 30c4-6 4-12 0-18M20 32c6-9 6-17 0-26M32 30c-4-6-4-12 0-18"/></svg>
+        <span>Woodcarving</span>
+      </div>
+      <div class="craft rv" style="transition-delay:.2s">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#0F5A55" stroke-width="2"><rect x="8" y="10" width="24" height="22" rx="3"/><path d="M14 10V7a6 6 0 0112 0v3"/></svg>
+        <span>Leather</span>
+      </div>
+      <div class="craft rv" style="transition-delay:.25s">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#C2412D" stroke-width="2"><path d="M20 6l4 8 8 1-6 6 2 9-8-4-8 4 2-9-6-6 8-1 4-8z"/></svg>
+        <span>Jewellery</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CERAMIC GALLERY ============ -->
+<section class="gallery">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Featured · Rishtan ceramics</span>
+      <h2>Hand-painted, one of one.</h2>
+      <p>Every lyagan is thrown and painted by hand under the ishkor glaze that gives Rishtan its blue-green fire. No two are alike.</p>
+    </div>
+    <div class="gal-grid">
+
+      <!-- PRODUCT 1 — red ikat lyagan -->
+      <div class="prod rv" data-desc="A 38cm serving lyagan, thrown and hand-painted in the ikat 'cloud' motif, then fired under Rishtan's mineral ishkor glaze that gives it that blue-green depth. Food-safe and lead-free. One of one — yours won't look exactly like this.">
+        <div class="prod-img">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs><path id="pt" d="M60 9 C68 28 66 45 60 55 C54 45 52 28 60 9 Z"/></defs>
+            <circle cx="60" cy="60" r="58" fill="#0E1A22"/>
+            <circle cx="60" cy="60" r="51" fill="#F2ECDA"/>
+            <circle cx="60" cy="60" r="51" fill="none" stroke="#D79A2B" stroke-width="1.4"/>
+            <g fill="#C2412D"><use href="#pt"/><use href="#pt" transform="rotate(60 60 60)"/><use href="#pt" transform="rotate(120 60 60)"/><use href="#pt" transform="rotate(180 60 60)"/><use href="#pt" transform="rotate(240 60 60)"/><use href="#pt" transform="rotate(300 60 60)"/></g>
+            <g fill="#1C8079"><use href="#pt" transform="rotate(30 60 60)"/><use href="#pt" transform="rotate(90 60 60)"/><use href="#pt" transform="rotate(150 60 60)"/><use href="#pt" transform="rotate(210 60 60)"/><use href="#pt" transform="rotate(270 60 60)"/><use href="#pt" transform="rotate(330 60 60)"/></g>
+            <circle cx="60" cy="60" r="8" fill="#0E1A22"/><circle cx="60" cy="60" r="4" fill="#D79A2B"/>
+          </svg>
+          <span class="slot">↺ replace with photo</span>
+        </div>
+        <div class="prod-body">
+          <div class="nm">Ikat Lyagan, 38cm</div>
+          <div class="rg">Rishtan · Fergana Valley</div>
+          <div class="prod-foot"><span class="pr">480 000 so'm</span><button class="add">Add +</button></div>
+        </div>
+      </div>
+
+      <!-- PRODUCT 2 — yellow ikat lyagan -->
+      <div class="prod rv" data-desc="A 36cm lyagan in saffron and green, the warmer half of the Rishtan palette. Hand-painted petal-by-petal under the ishkor glaze. Reads beautifully as a wall piece or a centrepiece for plov. Food-safe and lead-free." style="transition-delay:.08s">
+        <div class="prod-img">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="58" fill="#13261B"/>
+            <circle cx="60" cy="60" r="51" fill="#F2ECDA"/>
+            <circle cx="60" cy="60" r="51" fill="none" stroke="#2E7D4F" stroke-width="1.4"/>
+            <g fill="#D79A2B"><use href="#pt"/><use href="#pt" transform="rotate(60 60 60)"/><use href="#pt" transform="rotate(120 60 60)"/><use href="#pt" transform="rotate(180 60 60)"/><use href="#pt" transform="rotate(240 60 60)"/><use href="#pt" transform="rotate(300 60 60)"/></g>
+            <g fill="#2E7D4F"><use href="#pt" transform="rotate(30 60 60)"/><use href="#pt" transform="rotate(90 60 60)"/><use href="#pt" transform="rotate(150 60 60)"/><use href="#pt" transform="rotate(210 60 60)"/><use href="#pt" transform="rotate(270 60 60)"/><use href="#pt" transform="rotate(330 60 60)"/></g>
+            <circle cx="60" cy="60" r="8" fill="#13261B"/><circle cx="60" cy="60" r="4" fill="#C2412D"/>
+          </svg>
+          <span class="slot">↺ replace with photo</span>
+        </div>
+        <div class="prod-body">
+          <div class="nm">Saffron Lyagan, 36cm</div>
+          <div class="rg">Rishtan · Fergana Valley</div>
+          <div class="prod-foot"><span class="pr">520 000 so'm</span><button class="add">Add +</button></div>
+        </div>
+      </div>
+
+      <!-- PRODUCT 3 — ikat vase -->
+      <div class="prod rv" data-desc="A hand-thrown vase wrapped in ikat chevrons — red, turquoise and gold banding that echoes Margilan atlas silk. Around 30cm tall. A statement piece that ships flat-packed in protective crating." style="transition-delay:.16s">
+        <div class="prod-img">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <clipPath id="vase"><path d="M52 18 h16 v8 c0 6 8 10 8 24 c0 20 -6 26 -6 40 c0 8 -4 10 -18 10 c-14 0 -18 -2 -18 -10 c0 -14 -6 -20 -6 -40 c0 -14 8 -18 8 -24 z"/></clipPath>
+            </defs>
+            <g clip-path="url(#vase)">
+              <rect x="20" y="10" width="80" height="100" fill="#F2ECDA"/>
+              <path d="M20 34 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 v10 l-10 8 l-10 -8 l-10 8 l-10 -8 l-10 8 l-10 -8 l-10 8 l-10 -8 z" fill="#C2412D"/>
+              <path d="M20 60 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 v10 l-10 8 l-10 -8 l-10 8 l-10 -8 l-10 8 l-10 -8 l-10 8 l-10 -8 z" fill="#1C8079"/>
+              <path d="M20 86 l10 7 l10 -7 l10 7 l10 -7 l10 7 l10 -7 l10 7 l10 -7 v8 l-10 7 l-10 -7 l-10 7 l-10 -7 l-10 7 l-10 -7 l-10 7 l-10 -7 z" fill="#D79A2B"/>
+            </g>
+            <path d="M52 18 h16 v8 c0 6 8 10 8 24 c0 20 -6 26 -6 40 c0 8 -4 10 -18 10 c-14 0 -18 -2 -18 -10 c0 -14 -6 -20 -6 -40 c0 -14 8 -18 8 -24 z" fill="none" stroke="#0E1A22" stroke-width="2.4"/>
+          </svg>
+          <span class="slot">↺ replace with photo</span>
+        </div>
+        <div class="prod-body">
+          <div class="nm">Ikat Vase</div>
+          <div class="rg">Rishtan · Fergana Valley</div>
+          <div class="prod-foot"><span class="pr">620 000 so'm</span><button class="add">Add +</button></div>
+        </div>
+      </div>
+
+      <!-- PRODUCT 4 — ceramic pomegranates -->
+      <div class="prod rv" data-desc="A set of three glazed ceramic anor (pomegranates) — the fruit of abundance in Uzbek culture, each topped with a gilded crown. From the Gijduvan school near Bukhara, known for its earthier, hand-modelled forms." style="transition-delay:.24s">
+        <div class="prod-img">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <g stroke="#7A1F16" stroke-width="1.5">
+              <circle cx="44" cy="74" r="22" fill="#B83227"/>
+              <circle cx="78" cy="78" r="18" fill="#A52A20"/>
+              <circle cx="64" cy="48" r="19" fill="#C2412D"/>
+            </g>
+            <g fill="#D79A2B" stroke="#7A1F16" stroke-width="1">
+              <path d="M44 52 l-4 -8 l4 3 l4 -3 l-4 8z"/>
+              <path d="M78 60 l-3 -7 l3 3 l3 -3 l-3 7z"/>
+              <path d="M64 29 l-4 -8 l4 3 l4 -3 l-4 8z"/>
+            </g>
+            <g fill="#E0876F" opacity=".5">
+              <ellipse cx="37" cy="66" rx="5" ry="8"/>
+              <ellipse cx="58" cy="42" rx="4" ry="6"/>
+            </g>
+          </svg>
+          <span class="slot">↺ replace with photo</span>
+        </div>
+        <div class="prod-body">
+          <div class="nm">Anor (Pomegranate) Set</div>
+          <div class="rg">Gijduvan · Bukhara</div>
+          <div class="prod-foot"><span class="pr">350 000 so'm</span><button class="add">Add +</button></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ KHIVA HERITAGE BAND ============ -->
+<section class="khiva">
+  <div class="khiva-copy">
+    <div class="wrap">
+      <span class="eyebrow">Where the craft comes from</span>
+      <h2>From the walls of Ichan&nbsp;Qal'a to your shelf.</h2>
+      <p>Khiva's old city has guarded these trades for a thousand years. Now its potters, weavers and carvers reach beyond the Silk Road — to wherever you are.</p>
+      <div class="khiva-tags">
+        <span>Khiva</span><span>Bukhara</span><span>Samarkand</span><span>Margilan</span><span>Rishtan</span>
+      </div>
+    </div>
+  </div>
+  <svg class="khiva-sky" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="ksky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0C2422"/>
+        <stop offset="55%" stop-color="#1A4641"/>
+        <stop offset="100%" stop-color="#B9743A"/>
+      </linearGradient>
+      <pattern id="merlons" x="0" y="0" width="42" height="22" patternUnits="userSpaceOnUse">
+        <rect x="7" y="6" width="28" height="22" rx="14" fill="#9A6B33"/>
+      </pattern>
+    </defs>
+    <rect width="1200" height="340" fill="url(#ksky)"/>
+    <!-- sun -->
+    <circle cx="1010" cy="96" r="38" fill="#E8C463" opacity=".75"/>
+    <!-- madrasah dome + iwan (center) -->
+    <g>
+      <rect x="520" y="206" width="120" height="80" fill="#8A5E2C"/>
+      <path d="M540 206 a40 40 0 0 1 80 0 z" fill="#2E5C52"/>
+      <path d="M560 286 v-48 a20 20 0 0 1 40 0 v48 z" fill="#0C2422"/>
+      <path d="M540 206 a40 40 0 0 1 80 0" fill="none" stroke="#1C8079" stroke-width="3"/>
+    </g>
+    <!-- ribbed turquoise dome (right of center) -->
+    <g>
+      <rect x="870" y="214" width="78" height="72" fill="#8A5E2C"/>
+      <path d="M880 214 a29 36 0 0 1 58 0 z" fill="#1C8079"/>
+      <g stroke="#0F5A55" stroke-width="2"><path d="M895 214 a29 36 0 0 1 0 -2"/><path d="M909 192 v22"/><path d="M923 192 v22"/></g>
+      <rect x="905" y="176" width="8" height="14" fill="#D79A2B"/>
+    </g>
+    <!-- Kalta Minor (squat fat turquoise minaret) -->
+    <g>
+      <path d="M286 286 L296 132 L378 132 L388 286 Z" fill="#1C8079"/>
+      <g fill="#16655F">
+        <rect x="290" y="156" width="94" height="9"/>
+        <rect x="291" y="184" width="92" height="9"/>
+        <rect x="292" y="212" width="90" height="9"/>
+        <rect x="293" y="240" width="88" height="9"/>
+      </g>
+      <rect x="294" y="124" width="86" height="10" fill="#D79A2B"/>
+      <path d="M296 132 L378 132 L375 124 L299 124 Z" fill="#F2ECDA" opacity=".3"/>
+    </g>
+    <!-- Islam Khoja minaret (tall slender) -->
+    <g>
+      <path d="M742 286 L750 72 L772 72 L780 286 Z" fill="#A6743A"/>
+      <g fill="#0C2422"><rect x="748" y="110" width="26" height="6"/><rect x="749" y="142" width="24" height="6"/><rect x="750" y="174" width="22" height="6"/><rect x="751" y="206" width="20" height="6"/><rect x="752" y="238" width="18" height="6"/></g>
+      <path d="M748 72 L774 72 L770 60 L752 60 Z" fill="#1C8079"/>
+      <path d="M753 60 h16 v-8 a8 8 0 0 0 -16 0 z" fill="#1C8079"/>
+      <rect x="759" y="40" width="4" height="8" fill="#D79A2B"/>
+    </g>
+    <!-- bastion towers -->
+    <path d="M120 290 v-58 a30 30 0 0 1 60 0 v58 z" fill="#8A5E2C"/>
+    <path d="M1020 290 v-50 a26 26 0 0 1 52 0 v50 z" fill="#8A5E2C"/>
+    <!-- city wall -->
+    <rect x="0" y="286" width="1200" height="54" fill="#8A5E2C"/>
+    <rect x="0" y="272" width="1200" height="20" fill="url(#merlons)"/>
+    <!-- arrow slits -->
+    <g fill="#5E3F1C"><rect x="60" y="300" width="6" height="20"/><rect x="240" y="300" width="6" height="20"/><rect x="430" y="300" width="6" height="20"/><rect x="690" y="300" width="6" height="20"/><rect x="900" y="300" width="6" height="20"/><rect x="1130" y="300" width="6" height="20"/></g>
+  </svg>
+</section>
+
+<!-- ============ SELLER CTA ============ -->
+<section class="seller" id="sell">
+  <div class="wrap">
+    <div class="seller-in rv">
+      <div class="seller-l">
+        <span class="eyebrow">For artisans</span>
+        <h2>Your craft already sells. Now it can ship.</h2>
+        <p>Stop watching tourists walk away wishing they could buy more. Open a shop, keep your prices, and reach buyers long after they've left the bazaar.</p>
+        <ul class="steps">
+          <li><span class="n">1</span><div>List your pieces with a few photos and a price in so'm.</div></li>
+          <li><span class="n">2</span><div>We collect payment in any currency and settle to your account.</div></li>
+          <li><span class="n">3</span><div>Hand the parcel to the courier — we handle the rest.</div></li>
+        </ul>
+        <a href="#" class="btn btn-pom btn-lg">Start selling — it's free to list →</a>
+      </div>
+      <div class="seller-r">
+        <svg class="pat" viewBox="0 0 200 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="dia" width="50" height="60" patternUnits="userSpaceOnUse">
+              <path d="M25 4 L46 30 L25 56 L4 30 Z" fill="none" stroke="#D79A2B" stroke-width="2"/>
+              <path d="M25 16 L36 30 L25 44 L14 30 Z" fill="#C2412D"/>
+              <circle cx="25" cy="30" r="3" fill="#F3E9D6"/>
+            </pattern>
+          </defs>
+          <rect width="200" height="340" fill="url(#dia)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats">
+  <div class="stats-in">
+    <div class="stat rv"><div class="num">7+</div><div class="lbl">Craft regions</div></div>
+    <div class="stat rv" style="transition-delay:.08s"><div class="num">0%</div><div class="lbl">To list a product</div></div>
+    <div class="stat rv" style="transition-delay:.16s"><div class="num">6</div><div class="lbl">Payment methods</div></div>
+    <div class="stat rv" style="transition-delay:.24s"><div class="num">∞</div><div class="lbl">Countries we ship to</div></div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <h3>Carry a piece of Uzbekistan, wherever you are.</h3>
+      <a href="#" class="btn btn-pom btn-lg">Open your shop →</a>
+    </div>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h4>Marketplace</h4>
+        <a href="#">Shop crafts</a>
+        <a href="#">By region</a>
+        <a href="#">New arrivals</a>
+        <a href="#">Gift cards</a>
+      </div>
+      <div class="foot-col">
+        <h4>Makers</h4>
+        <a href="#">Open a shop</a>
+        <a href="#">Seller fees</a>
+        <a href="#">Shipping &amp; BTS</a>
+        <a href="#">Payouts</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="#">About Hunar</a>
+        <a href="#">Heritage</a>
+        <a href="#">Contact</a>
+        <a href="#">Press</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Hunar — handmade Uzbekistan, delivered.</span>
+      <span>Tashkent · Margilan · Rishtan · Bukhara</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX / QUICK VIEW ============ -->
+<div class="qv-overlay" id="qv">
+  <div class="qv" role="dialog" aria-modal="true" aria-labelledby="qvNm">
+    <div class="qv-img" id="qvImg"></div>
+    <div class="qv-body">
+      <button class="qv-close" id="qvClose" aria-label="Close">✕</button>
+      <div class="qv-rg" id="qvRg"></div>
+      <div class="qv-nm" id="qvNm"></div>
+      <p class="qv-desc" id="qvDesc"></p>
+      <div class="qv-meta"><span>✓ Hand-painted</span><span>✓ One of one</span><span>✓ Ships worldwide</span><span>✓ Lead-free glaze</span></div>
+      <div class="qv-foot"><span class="qv-pr" id="qvPr"></span><button class="btn btn-pom btn-lg" id="qvAdd">Add to cart →</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ikat band — generated as a repeating SVG, drawn once and set as bg
+  const ikat = `<svg xmlns='http://www.w3.org/2000/svg' width='160' height='120' viewBox='0 0 160 120'>
+    <rect width='160' height='120' fill='%23E4D4B6'/>
+    <g stroke='%2311302E' stroke-width='2' fill='none'>
+      <path d='M40 8 L74 60 L40 112 L6 60 Z'/>
+      <path d='M120 8 L154 60 L120 112 L86 60 Z'/>
+    </g>
+    <path d='M40 22 L60 60 L40 98 L20 60 Z' fill='%23C2412D'/>
+    <path d='M120 22 L140 60 L120 98 L100 60 Z' fill='%231C8079'/>
+    <path d='M40 40 L50 60 L40 80 L30 60 Z' fill='%23D79A2B'/>
+    <path d='M120 40 L130 60 L120 80 L110 60 Z' fill='%23D79A2B'/>
+    <circle cx='40' cy='60' r='4' fill='%23F3E9D6'/>
+    <circle cx='120' cy='60' r='4' fill='%23F3E9D6'/>
+    <g fill='%230F5A55'>
+      <rect x='2' y='4' width='6' height='6'/><rect x='2' y='110' width='6' height='6'/>
+      <rect x='80' y='4' width='6' height='6'/><rect x='80' y='110' width='6' height='6'/>
+    </g>
+  </svg>`;
+  document.getElementById('ikat').style.backgroundImage =
+    "url(\"data:image/svg+xml," + encodeURIComponent(ikat).replace(/%2523/g,'%23') + "\")";
+
+  // reveal on scroll + initial hero reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.15});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  // fire hero reveals immediately
+  window.addEventListener('load',()=>{
+    document.querySelectorAll('header .rv').forEach(el=>el.classList.add('in'));
+  });
+
+  // ---------- lightbox / quick view ----------
+  const qv = document.getElementById('qv');
+  function openQV(card){
+    const svg = card.querySelector('.prod-img svg');
+    document.getElementById('qvImg').innerHTML = svg ? svg.outerHTML : '';
+    document.getElementById('qvNm').textContent  = card.querySelector('.nm').textContent;
+    document.getElementById('qvRg').textContent  = card.querySelector('.rg').textContent;
+    document.getElementById('qvPr').textContent  = card.querySelector('.pr').textContent;
+    document.getElementById('qvDesc').textContent = card.getAttribute('data-desc') || '';
+    qv.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeQV(){
+    qv.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.prod').forEach(card=>{
+    card.addEventListener('click', e=>{
+      if(e.target.closest('.add')) return;   // let the inline Add button do its own thing
+      openQV(card);
+    });
+  });
+  document.getElementById('qvClose').addEventListener('click', closeQV);
+  qv.addEventListener('click', e=>{ if(e.target === qv) closeQV(); });
+  document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeQV(); });
+  document.getElementById('qvAdd').addEventListener('click', closeQV);
+</script>
+</body>
+</html>
